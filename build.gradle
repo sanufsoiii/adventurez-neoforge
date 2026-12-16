@@ -95,4 +95,5 @@ tasks.withType(JavaCompile).configureEach {
 
 jar {
     from('LICENSE') { rename { "${it}_adventurez" } }
+    from('MODIFICATIONS.txt')
 }

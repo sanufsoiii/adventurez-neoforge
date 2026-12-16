@@ -1,0 +1,35 @@
+GPL-3.0 Section 5(a) Notice of Modifications
+=============================================
+
+Original Work:
+  AdventureZ 1.5.2 (for Minecraft 1.21.1 Fabric)
+  Copyright (c) Globox_Z
+  Upstream repository: https://github.com/Globox1997/AdventureZ
+  Upstream code license: GNU General Public License v3.0 (GPL-3.0-only)
+
+Modified Work (Unofficial NeoForge Port):
+  AdventureZ (Unofficial NeoForge Port) for Minecraft 1.21.1 NeoForge
+  Maintainer: sanufsoiii
+  Source repository: https://github.com/sanufsoiii/adventurez-neoforge
+  License: GNU General Public License v3.0 (GPL-3.0-only), see LICENSE
+
+Dates and Summary of Modifications:
+  - 2026-11-12: Initial unofficial port of AdventureZ 1.5.2 from Fabric 1.21.1
+    (Yarn mappings) to NeoForge 1.21.1 (Mojang mappings). Replaced Fabric API
+    entrypoints, registries, events, networking, and biome/spawn modifiers with
+    NeoForge 1.21.1 equivalents. Removed all All-Rights-Reserved client assets
+    (textures, models, sounds, original translations) and added runtime loading
+    of user-supplied original client assets from resourcepacks/.
+  - 2026-12-16: Moved AdventureZ leather_items crafting recipes from
+    data/minecraft/recipe/ to data/adventurez/recipe/ (updating corresponding
+    recipe unlock advancements), updated mod metadata (authors/credits/displayURL),
+    and added this dated GPL-3.0 Section 5(a) modification notice.
+
+Asset and Data Boundary:
+  - Original AdventureZ client assets (textures, models, sounds, original
+    translations) are All Rights Reserved by Globox_Z and are NOT distributed
+    in this repository or JAR. Only this port's own asset-notice UI strings
+    (assets/adventurez/lang/en_us.json and ru_ru.json) are bundled.
+  - Server structure template data/adventurez/structure/eyeland.nbt is retained
+    as gameplay data required by TheEyeEntity under the upstream GPL-3.0 code
+    and data license.

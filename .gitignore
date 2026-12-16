@@ -6,3 +6,7 @@ out/
 .idea/
 *.iml
 .vscode/
+/_notes/
+/_original/
+/PROMPT.md
+/Screenshot_*.png
