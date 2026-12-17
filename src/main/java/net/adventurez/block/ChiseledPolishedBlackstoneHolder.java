@@ -8,7 +8,7 @@ import org.jetbrains.annotations.Nullable;
 
 import net.adventurez.block.entity.ChiseledPolishedBlackstoneHolderEntity;
 import net.adventurez.init.TagInit;
-import net.minecraft.client.gui.screens.Screen;
+import net.adventurez.util.ClientShiftHelper;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.Container;
@@ -55,7 +55,7 @@ public class ChiseledPolishedBlackstoneHolder extends Block implements EntityBlo
         super.appendHoverText(stack, context, tooltip, options);
         if (ConfigInit.CONFIG.allow_extra_tooltips) {
             tooltip.add(Component.translatable("item.adventurez.moreinfo.tooltip"));
-            if (Screen.hasShiftDown()) {
+            if (ClientShiftHelper.hasShiftDown()) {
                 tooltip.remove(Component.translatable("item.adventurez.moreinfo.tooltip"));
                 tooltip.add(Component.translatable("block.adventurez.chiseled_polished_blackstone_holder.tooltip"));
                 tooltip.add(Component.translatable("block.adventurez.chiseled_polished_blackstone_holder.tooltip2"));

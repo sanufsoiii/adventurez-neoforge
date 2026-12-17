@@ -3,7 +3,7 @@ package net.adventurez.block;
 import net.adventurez.block.entity.PiglinFlagEntity;
 import net.adventurez.init.BlockInit;
 import net.adventurez.init.ConfigInit;
-import net.minecraft.client.gui.screens.Screen;
+import net.adventurez.util.ClientShiftHelper;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
@@ -65,7 +65,7 @@ public class PiglinFlag extends Block implements EntityBlock {
         super.appendHoverText(stack, context, tooltip, options);
         if (ConfigInit.CONFIG.allow_extra_tooltips) {
             tooltip.add(Component.translatable("item.adventurez.moreinfo.tooltip"));
-            if (Screen.hasShiftDown()) {
+            if (ClientShiftHelper.hasShiftDown()) {
                 tooltip.remove(Component.translatable("item.adventurez.moreinfo.tooltip"));
                 tooltip.add(Component.translatable("block.adventurez.piglin_flag.tooltip"));
                 tooltip.add(Component.translatable("block.adventurez.piglin_flag.tooltip2"));

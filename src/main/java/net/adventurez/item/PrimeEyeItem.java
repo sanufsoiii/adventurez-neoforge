@@ -1,7 +1,7 @@
 package net.adventurez.item;
 
 import net.adventurez.init.ConfigInit;
-import net.minecraft.client.gui.screens.Screen;
+import net.adventurez.util.ClientShiftHelper;
 import net.minecraft.network.chat.Component;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
@@ -26,7 +26,7 @@ public class PrimeEyeItem extends Item {
         super.appendHoverText(stack, context, tooltip, type);
         if (ConfigInit.CONFIG.allow_extra_tooltips) {
             tooltip.add(Component.translatable("item.adventurez.moreinfo.tooltip"));
-            if (Screen.hasShiftDown()) {
+            if (ClientShiftHelper.hasShiftDown()) {
                 tooltip.remove(Component.translatable("item.adventurez.moreinfo.tooltip"));
                 tooltip.add(Component.translatable("item.adventurez.prime_eye.tooltip"));
             }

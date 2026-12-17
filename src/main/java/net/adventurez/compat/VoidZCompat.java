@@ -2,6 +2,8 @@ package net.adventurez.compat;
 
 import java.lang.reflect.Field;
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
@@ -19,6 +21,7 @@ import net.minecraft.world.level.block.state.properties.Property;
  * TODO-PORT: VoidZ compat untested (no NeoForge build of VoidZ exists).
  */
 public class VoidZCompat {
+    private static final Logger LOGGER = LoggerFactory.getLogger("adventurez");
 
     /** VoidZ DimensionInit.VOID_WORLD */
     public static final ResourceKey<Level> VOID_WORLD = ResourceKey.create(Registries.DIMENSION, ResourceLocation.fromNamespaceAndPath("voidz", "void"));
@@ -58,9 +61,25 @@ public class VoidZCompat {
             return;
         }
         try {
-            Field field = blockEntity.getClass().getField("bossTime");
+            Field field = findField(blockEntity.getClass(), "bossTime");
+            if (field == null) {
+                LOGGER.warn("VoidZ compat: PortalBlockEntity ({}) has no bossTime field", blockEntity.getClass().getName());
+                return;
+            }
+            field.setAccessible(true);
             field.setInt(blockEntity, time);
-        } catch (ReflectiveOperationException | RuntimeException ignored) {
+        } catch (ReflectiveOperationException | RuntimeException e) {
+            LOGGER.warn("VoidZ compat: failed to set PortalBlockEntity.bossTime", e);
         }
+    }
+
+    private static Field findField(Class<?> clazz, String name) {
+        for (Class<?> c = clazz; c != null && c != Object.class; c = c.getSuperclass()) {
+            try {
+                return c.getDeclaredField(name);
+            } catch (NoSuchFieldException ignored) {
+            }
+        }
+        return null;
     }
 }

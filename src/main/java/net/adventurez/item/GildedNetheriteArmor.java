@@ -3,7 +3,7 @@ package net.adventurez.item;
 import net.adventurez.init.ConfigInit;
 import net.adventurez.init.ItemInit;
 import net.adventurez.item.component.GildedActivationComponent;
-import net.minecraft.client.gui.screens.Screen;
+import net.adventurez.util.ClientShiftHelper;
 import net.minecraft.core.Holder;
 import net.minecraft.network.chat.Component;
 import net.minecraft.sounds.SoundEvents;
@@ -30,7 +30,7 @@ public class GildedNetheriteArmor extends ArmorItem {
         super.appendHoverText(stack, context, tooltip, type);
         if (ConfigInit.CONFIG.allow_extra_tooltips) {
             tooltip.add(Component.translatable("item.adventurez.moreinfo.tooltip"));
-            if (Screen.hasShiftDown()) {
+            if (ClientShiftHelper.hasShiftDown()) {
                 tooltip.remove(Component.translatable("item.adventurez.moreinfo.tooltip"));
                 tooltip.add(Component.translatable("item.adventurez.gilded_netherite_armor.tooltip"));
                 tooltip.add(Component.translatable("item.adventurez.gilded_netherite_armor.tooltip2"));
